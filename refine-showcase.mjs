@@ -1,0 +1,10 @@
+import {readFile,writeFile,copyFile} from 'node:fs/promises';
+await copyFile('C:/Users/ricof/Downloads/rico ho.jpg','assets/rico-profile.jpg');
+let h=await readFile('index.html','utf8');
+h=h.replace(/<span class="avatar-mark" aria-hidden="true">RF<\/span>/,'<img class="profile-avatar" src="./assets/rico-profile.jpg" alt="" width="44" height="44">');
+h=h.replace(/<div class="about-monogram"[\s\S]*?<p class="location-label/, '<figure class="profile-portrait"><img src="./assets/rico-profile.jpg" alt="Rico Firmansyah mengenakan kemeja putih" width="1408" height="1766" loading="lazy"><figcaption>RICO FIRMANSYAH <span>SURABAYA, INDONESIA</span></figcaption></figure><p class="location-label');
+h=h.replace(/<svg class="vision-graphic"[\s\S]*?<\/svg>/,'<div class="optic-object" aria-hidden="true"><div class="optic-shell"><div class="optic-glass"><div class="optic-iris"></div></div><span>VISION / 01</span></div><div class="optic-orbit"></div></div>');
+h=h.replace('<div class="project-grid">','<div class="project-grid" role="region" aria-roledescription="carousel" aria-label="Showcase proyek" tabindex="0">');
+await writeFile('index.html',h);
+let js=await readFile('upgrade.js','utf8');const start=js.indexOf(' let queued=false;');js=js.slice(0,start)+'})();\n';
+await writeFile('upgrade.js',js);

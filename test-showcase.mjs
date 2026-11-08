@@ -1,0 +1,13 @@
+import {chromium} from '@playwright/test';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({channel:'chrome',headless:true});const page=await browser.newPage({viewport:{width:1440,height:1000}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto('http://127.0.0.1:8769');await page.waitForTimeout(1500);
+const visible=()=>page.locator('.project-card:visible');assert.equal(await visible().count(),1);
+await page.locator('.slide-next').click();assert.match(await visible().innerText(),/Chatbot AI/);
+await page.locator('.slide-next').click();await page.locator('.slide-next').click();assert.match(await visible().innerText(),/Edge Detection/);
+await page.locator('.project-grid').focus();await page.keyboard.press('ArrowLeft');assert.match(await visible().innerText(),/Encode/);
+await page.locator('.slide-prev').click();await page.waitForTimeout(950);await page.screenshot({path:'test-results/showcase-desktop.png'});
+await page.locator('#about').scrollIntoViewIfNeeded();await page.waitForTimeout(800);assert.equal(await page.locator('.profile-portrait img').evaluate(e=>e.complete&&e.naturalWidth>0),true);await page.screenshot({path:'test-results/portrait.png'});
+await page.setViewportSize({width:375,height:812});await page.locator('.project-grid').scrollIntoViewIfNeeded();await page.waitForTimeout(700);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+const box=await page.locator('.project-grid').boundingBox();await page.mouse.move(box.x+280,box.y+120);await page.mouse.down();await page.mouse.move(box.x+80,box.y+125,{steps:10});await page.mouse.up();await page.waitForTimeout(800);assert.match(await visible().innerText(),/Encode/);await page.screenshot({path:'test-results/showcase-mobile.png'});
+await page.emulateMedia({reducedMotion:'reduce'});await page.locator('.slide-next').click();assert.match(await visible().innerText(),/Edge Detection/);assert.equal(errors.length,0,errors.join('\n'));console.log('PASS: navigation, wrap, keyboard, drag, portrait, mobile overflow, reduced motion, no runtime errors');await browser.close();
