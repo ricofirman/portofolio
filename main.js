@@ -7,6 +7,15 @@
   const motionButton = document.querySelector('#motion-toggle');
   const shapeButton = document.querySelector('#change-shape');
   const status = document.querySelector('#scene-status');
+  const orbitalLabel = document.querySelector('.orbital-label');
+  const shapeNames = [
+    'Orbital knot',
+    'Satellite',
+    'Interlocking rings',
+    'Hexapod kinematics',
+    'Vision matrix',
+  ];
+  let currentShapeIdx = 0;
   const isPaused = () => userPaused || motionPreference.matches;
 
   function syncMotion() {
@@ -52,10 +61,17 @@
 
   const time = document.querySelector('#local-time');
   function updateClock() {
-    time.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()) + ' WIB';
+    time.textContent = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Jakarta',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+    }).format(new Date()) + ' WIB';
   }
   updateClock();
-  const clockInterval = setInterval(updateClock, 60000);
+  const clockInterval = setInterval(updateClock, 1000);
+
   const progress = document.querySelector('.scroll-progress');
   let scrollScheduled = false;
   function updateProgress() {
@@ -118,18 +134,45 @@
     }
   }
 
+  function updateShapeUI(name, index = 0) {
+    currentShapeIdx = index;
+    status.textContent = `Bentuk 3D: ${name}.`;
+    if (orbitalLabel) {
+      orbitalLabel.textContent = `FIG. 0${index + 1} — ${name.toUpperCase()}`;
+    }
+    const heroArt = document.querySelector('#hero-art');
+    if (heroArt) heroArt.dataset.shapeIndex = String(index);
+    document.querySelectorAll('.shape-chip').forEach((chip, i) => {
+      chip.classList.toggle('is-active', i === index);
+      chip.setAttribute('aria-pressed', String(i === index));
+    });
+  }
+
+  shapeButton.disabled = false;
+  shapeButton.addEventListener('click', () => {
+    const nextIdx = (currentShapeIdx + 1) % shapeNames.length;
+    const name = scene?.selectShape ? scene.selectShape(nextIdx) : shapeNames[nextIdx];
+    updateShapeUI(name, nextIdx);
+  });
+
+  document.addEventListener('rico:select-shape', event => {
+    const idx = ((Number(event.detail?.index || 0) % shapeNames.length) + shapeNames.length) % shapeNames.length;
+    const name = scene?.selectShape ? scene.selectShape(idx) : shapeNames[idx];
+    updateShapeUI(name, idx);
+  });
+
   async function initScene() {
     try {
       const { createScene } = await import('./scene.js');
       scene = await createScene(document.querySelector('#scene'), { paused: isPaused() });
+      window.__ricoScene = scene;
       scene.setPaused(isPaused());
+      if (currentShapeIdx !== 0 && scene.selectShape) {
+        scene.selectShape(currentShapeIdx);
+      }
       document.querySelector('#hero-art').classList.add('has-webgl');
       document.querySelector('#scene').dataset.state = 'ready';
       shapeButton.disabled = !scene.canChangeShape;
-      shapeButton.addEventListener('click', () => {
-        const name = scene.nextShape();
-        status.textContent = `Bentuk 3D: ${name}.`;
-      });
       if (scene.modelLoadFailed) status.textContent = 'Model belum dapat dimuat; menampilkan studi bentuk bawaan.';
     } catch {
       document.querySelector('#scene').dataset.state = 'fallback';

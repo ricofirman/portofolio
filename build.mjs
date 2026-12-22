@@ -8,5 +8,5 @@ await Promise.all(files.map(file => stat(resolve(root, file))));
 await mkdir(destination, { recursive: true });
 for (const file of files) await copyFile(resolve(root, file), resolve(destination, file));
 await cp(resolve(root, 'assets'), resolve(destination, 'assets'), { recursive: true });
-console.log(`Build selesai: ${files.length} file + assets â†’ dist/ (tanpa dependensi build)`);
+console.log(`Build selesai: ${files.length} file + assets → dist/ (tanpa dependensi build)`);
 
