@@ -50,8 +50,8 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .optic-orbit{position:absolute;width:370px;height:370px;border:1px solid #c1f66b55;border-radius:50%;box-shadow:0 0 0 35px #c1f66b08,0 0 0 70px #c1f66b04;transition:all 300ms}
 
 /* About Portrait Tilt & Expandable Experience Rows */
-.profile-avatar{width:44px;height:44px;object-fit:cover;object-position:54% 59%;border-radius:50%}
-.profile-portrait{margin:25px 0 0;max-width:430px;width:100%;position:relative;transition:transform 220ms ease-out;transform-style:preserve-3d}.profile-portrait img{width:100%;height:530px;object-fit:cover;object-position:54% 60%;display:block;border-radius:4px}.profile-portrait figcaption{padding:18px 0;border-bottom:1px solid var(--line);font:11px var(--mono);display:flex;justify-content:space-between;gap:15px}.profile-portrait figcaption span{color:var(--muted);font-size:9px}
+.profile-avatar{width:44px;height:44px;flex:0 0 44px;overflow:hidden;position:relative;display:block;border-radius:50%}.profile-avatar img{position:absolute;display:block;width:220%;max-width:none;height:auto;left:50%;top:0;transform:translate(-50%,-10%)}
+.profile-portrait{margin:25px 0 0;max-width:430px;width:100%;position:relative;transition:transform 220ms ease-out;transform-style:preserve-3d}.profile-portrait img{width:100%;height:530px;object-fit:cover;object-position:50% 18%;display:block;border-radius:4px}.profile-portrait figcaption{padding:18px 0;border-bottom:1px solid var(--line);font:11px var(--mono);display:flex;justify-content:space-between;gap:15px}.profile-portrait figcaption span{color:var(--muted);font-size:9px}
 .experience-list>div{cursor:pointer;transition:background 200ms,padding-inline 200ms;border-radius:4px}
 .experience-list>div:hover{background:#232821;padding-inline:10px}
 .experience-list>div.is-open>span:last-child{color:var(--lime);transform:rotate(45deg);display:inline-block}
