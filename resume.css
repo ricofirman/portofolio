@@ -1,1 +1,92 @@
-*{box-sizing:border-box}body{margin:0;background:#eee;color:#1b2419;font:14px/1.65 Arial,sans-serif}nav{max-width:900px;margin:24px auto;display:flex;justify-content:space-between;align-items:center;padding:0 24px;gap:20px}a{color:inherit;text-underline-offset:3px}button{font:inherit;padding:12px 18px;min-height:44px;background:#1b2419;color:#fff;border:0;border-radius:4px;cursor:pointer}main{max-width:900px;margin:0 auto 40px;background:white;padding:55px 65px}h1{font-size:38px;line-height:1.1;letter-spacing:-1px;margin:8px 0 15px}h2{font-size:15px;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #c9cfc4;padding-bottom:7px;margin:28px 0 16px}h3{font-size:14px;margin:0 0 5px}p{margin:0 0 15px}.eyebrow{font-size:10px;letter-spacing:1px}.contact{display:flex;gap:6px 20px;flex-wrap:wrap;font-size:12px}.row{display:flex;justify-content:space-between;gap:15px}.row>span{white-space:nowrap;color:#485441;font-size:12px}footer{margin-top:30px;font-size:10px;color:#53624b}a:focus-visible,button:focus-visible{outline:3px solid #3f6923;outline-offset:4px}@media(max-width:600px){main{padding:30px 24px}h1{font-size:32px}.row{flex-direction:column;gap:0}.row>span{margin-bottom:7px}nav{font-size:12px}}@media print{@page{size:A4;margin:14mm}body{background:white;font-size:10px;line-height:1.5}nav{display:none}main{padding:0;margin:0;max-width:none}h1{font-size:28px}h2{font-size:12px;margin:20px 0 10px}h3{font-size:11px}p{margin-bottom:9px}.row{break-inside:avoid}.row>span,.contact{font-size:10px}article{break-inside:avoid}footer{font-size:8px}a{text-decoration:none}}
+* { box-sizing: border-box }
+:root { --ink: #0d1423; --text: #424f63; --line: #dfe5ef; --accent: #214faa }
+body { margin: 0; background: linear-gradient(#e3edff, #f6f8fc 520px) no-repeat #f6f8fc; color: var(--ink); font: 16px/1.55 Arial, sans-serif; letter-spacing: -.012em }
+nav,main { width: min(91%, 1160px); margin: auto; display: flex; justify-content: space-between }
+nav { padding: 28px 0; align-items: center; font-size: 15px }
+button { background: none; color: inherit; border: 0; font: inherit; letter-spacing: inherit; cursor: pointer; padding: 0; min-height: 44px }
+a { color: var(--accent); text-underline-offset: .19em }
+a:hover { text-decoration-thickness: 2px }
+nav a { color: inherit; text-decoration: none; padding: 12px 0 }
+nav a:hover,#toggle:hover { text-decoration: underline }
+:focus-visible { outline: 3px solid #306bf0; outline-offset: 3px; border-radius: 5px }
+#print:not([hidden]) { display: flex; align-items: center; gap: 10px; padding: 0 20px; color: white; background: var(--ink); border-radius: 30px }
+#print:hover { background: #22395e }
+main { align-items: start; gap: 3%; padding-bottom: 72px }
+header,section { background: white; border: 1px solid var(--line); box-shadow: 0 6px 28px #28456c06; border-radius: 21px }
+header { width: 33%; flex: none }
+.cover { border-radius: 20px 20px 0 0; background: #aecaff url('./assets/lereng.webp') center / 100% 100%; height: 136px; padding: 80px 0 0 8% }
+img { border-radius: 50%; border: 4px solid white }
+.profile { padding: 54px 8% 28px }
+small,.controls span { color: var(--accent); font-size: 12px; text-transform: uppercase; letter-spacing: .13em; font-weight: 600 }
+h1,h2,h3,p,dd,dl,ul { margin: 0 }
+h1,h2,h3 { line-height: 1.16; font-weight: 500 }
+h1 { margin: 8px 0 18px; font-size: clamp(32px,3vw,40px); letter-spacing: -.064em }
+p,ul,dd { color: var(--text); margin-top: 8px }
+ul { padding-left: 1.1em }
+address { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 24px; font-style: normal; font-size: 15px; line-height: 2; overflow-wrap: anywhere }
+address span,address a:first-of-type { display: block }
+address a { margin-right: 12px }
+.sections { flex: 1; min-width: 0 }
+.controls { display: flex; align-items: center; justify-content: space-between; margin: 0 4px 12px }
+#toggle { font-size: 15px; color: var(--accent) }
+section { padding: 0 clamp(22px,2.4vw,34px); margin-bottom: 14px }
+h2 { font-size: clamp(22px,2vw,28px); letter-spacing: -.045em }
+h2 button { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 22px 0; gap: 8px; text-align: left }
+h2 button::after { content: ''; width: 9px; height: 9px; flex: none; margin: 0 11px 4px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg) }
+h2 button[aria-expanded=true]::after { transform: rotate(225deg); margin-bottom: -5px }
+h2 button:hover { color: var(--accent) }
+article { display: grid; grid-template-columns: 21% 1fr; gap: 3%; padding: 24px 0; border-top: 1px solid var(--line) }
+article > span,time,strong { font-size: 14px; color: var(--accent); font-weight: 500 }
+strong { display: block; margin-top: 6px }
+h3 { font-size: 21px; letter-spacing: -.035em }
+dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-bottom: 26px }
+dl div { padding: 18px; background: #f2f6fe; border-radius: 14px }
+dt { font-weight: bold }
+@media screen {
+  .collapsed { display: none }
+}
+@media screen and (min-width: 920px) and (min-height: 800px) {
+  header { position: sticky; top: 20px }
+}
+@media screen and (max-width: 919px) {
+  main { display: block }
+  header { width: 100%; margin-bottom: 18px }
+  .profile { padding: 42px 5% 20px }
+  .cover { height: 110px; padding: 55px 0 0 5%; background-size: cover }
+  .cover img { width: 84px; height: 84px }
+}
+@media screen and (max-width: 620px) {
+  nav { padding: 15px 0; font-size: 14px }
+  #print:not([hidden]) { padding: 0 13px; gap: 6px; font-size: 13px }
+  section { padding: 0 18px; margin-bottom: 10px }
+  article,dl { grid-template-columns: 1fr; gap: 8px }
+  article { padding: 20px 0 }
+  h2 { font-size: 21px }
+  h2 button { padding: 18px 0 }
+  h3 { font-size: 19px }
+  .profile { padding-top: 36px }
+}
+@page { size: A4; margin: 10mm 12mm }
+@media print {
+  body { background: white; font: 9.5pt/1.16 Arial,sans-serif; color: black }
+  nav,.controls,.cover,small,h2 button::after { display: none }
+  main,header,section,.profile { display: block; width: 100%; padding: 0; margin: 0; box-shadow: none; border: 0 }
+  h1 { font-size: 23pt; margin: 0 0 4pt }
+  h2 { font-size: 13pt; margin: 6pt 0 2pt; padding-bottom: 2pt; border-bottom: 1px solid #555; break-after: avoid }
+  h2 button { padding: 0; min-height: 0 }
+  h3,dt { font-size: 10pt; font-weight: bold }
+  p,ul,dd,strong { margin-top: 2pt; color: black }
+  address { border: 0; padding: 0; line-height: 1.4; margin: 4pt 0 0; font-size: 9pt }
+  address span,address a:first-of-type { display: inline; margin-right: 8pt }
+  address a:first-of-type + a::after { content: ' (github.com/ricofirman)' }
+  article { padding: 2pt 0; break-inside: avoid; border: 0; grid-template-columns: 18% 1fr; gap: 2% }
+  article > span,time,strong,a { color: black; font-size: inherit }
+  strong { font-size: 9pt }
+  #experience h3, #experience strong, #training h3, #training p { display: inline }
+  #experience strong::before, #training p::before { content: " · " }
+  #training ul { margin: 0 }
+  dl dt,dl dd { display: inline }
+  dt::after { content: " – " }
+  dl { gap: 4pt 12pt; padding: 0 }
+  dl div { background: white; padding: 0; break-inside: avoid }
+}

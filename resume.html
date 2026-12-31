@@ -1,1 +1,166 @@
-<!doctype html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="CV ringkas Rico Firmansyah: robotika, computer vision, dan pengembangan web."><title>CV — Rico Firmansyah</title><link rel="icon" href="./assets/favicon.svg"><link rel="stylesheet" href="./resume.css"></head><body><nav aria-label="Aksi CV"><a href="./index.html">← Kembali ke portofolio</a><button type="button" onclick="window.print()">Cetak / Simpan PDF</button></nav><main><header><p class="eyebrow">ROBOTICS · COMPUTER VISION · WEB DEVELOPMENT</p><h1>Rico Firmansyah</h1><p>Mahasiswa Teknik Informatika — Universitas Negeri Surabaya</p><div class="contact"><span>Surabaya, Indonesia</span><a href="mailto:ricofirmansya250@gmail.com">ricofirmansya250@gmail.com</a><a href="https://github.com/ricofirman">github.com/ricofirman</a></div></header><section><h2>Profil</h2><p>Mahasiswa dengan minat pada robotika otonom, kecerdasan buatan, computer vision, dan embedded systems. Mengembangkan software, persepsi robot, serta desain mekanik di DewoRobotic UNESA. Terbiasa belajar mandiri dan menghubungkan eksperimen software dengan sistem fisik.</p></section><section><h2>Pengalaman</h2><article><div class="row"><h3>KRSRI Division Leader — DewoRobotic UNESA</h3><span>2026–kini</span></div><p>Mengoordinasikan tim software, hardware, dan mekanik, perencanaan teknis, integrasi, serta pengujian robot otonom. Mendukung implementasi ROS2, YOLO, dan OpenVINO untuk persepsi dan kontrol robot.</p></article><article><div class="row"><h3>Software & Mechanical Team Member — DewoRobotic UNESA</h3><span>2025–kini</span></div><p>Mengembangkan software menggunakan Python dan C++, mendukung desain mekanik dengan Autodesk Inventor, serta mengintegrasikan computer vision berbasis YOLO pada sistem robot KRSRI.</p></article></section><section><h2>Proyek pilihan</h2><article><h3><a href="https://github.com/ricofirman/edge-detection">Edge Detection ↗</a></h3><p>Deteksi objek YOLO dengan optimasi OpenVINO, Sobel pada area objek, dan integrasi IP camera. Python, computer vision.</p></article><article><h3><a href="https://github.com/ricofirman/chatbot-ai">Chatbot AI ↗</a></h3><p>Eksplorasi chatbot Python dari template Streamlit yang menggunakan API OpenAI.</p></article><article><h3><a href="https://github.com/ricofirman/encode">Encode ↗</a></h3><p>Proyek aplikasi web dalam ekosistem Laravel dan Blade.</p></article></section><section><h2>Pendidikan</h2><div class="row"><h3>S1 Teknik Informatika — Universitas Negeri Surabaya</h3><span>2024–kini</span></div><p>Minat studi: robotika otonom, sistem cerdas, computer vision, dan simulasi.</p><div class="row"><h3>Pondok Pesantren Al Fithrah</h3><span>2020–2024</span></div><p>Pengalaman kepemimpinan asrama dan kegiatan English Club.</p></section><section><h2>Keahlian & alat</h2><p><strong>Robotika & AI:</strong> ROS2, Gazebo Sim, YOLO, OpenVINO, Python, C++.<br><strong>Web:</strong> PHP, Laravel, JavaScript, Blade.<br><strong>Desain & pengembangan:</strong> Autodesk Inventor, Figma, Git, VS Code, Windows, Ubuntu, Google Colab.</p></section><footer>Disusun dari CV lokal dan repositori publik · Diperbarui 5 November 2026</footer></main></body></html>
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV — Rico Firmansyah</title>
+  <meta name="description" content="Pengalaman Rico Firmansyah di DewoRobotic UNESA, proyek robotika, computer vision dan IoT, pendidikan, serta pelatihan.">
+  <link rel="icon" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./resume.css">
+</head>
+<body>
+  <nav aria-label="Aksi CV">
+    <a href="./index.html">← Portofolio</a>
+    <button id="print" type="button" hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM16 11h2"/></svg>
+      Cetak / Simpan PDF
+    </button>
+  </nav>
+  <main>
+    <header>
+      <div class="cover"><img src="./assets/avatar-white.webp" width="92" height="92" alt=""></div>
+      <div class="profile">
+        <small>Curriculum vitae</small>
+        <h1>Rico Firmansyah</h1>
+        <p>Mahasiswa Teknik Informatika di Universitas Negeri Surabaya. Saya mengembangkan kontrol gerak robot, sistem computer vision, dan aplikasi IoT.</p>
+        <p>Saya tertarik menerapkan machine learning untuk menganalisis data sensor dan memantau kualitas.</p>
+        <address>
+          <span>Surabaya, Indonesia</span>
+          <a href="mailto:ricofirmansya250@gmail.com">ricofirmansya250@gmail.com</a>
+          <a href="https://github.com/ricofirman">GitHub</a>
+          <a href="https://id.linkedin.com/in/rico-firmansyah-4a6288326">LinkedIn</a>
+        </address>
+      </div>
+    </header>
+    <div class="sections">
+      <div class="controls">
+        <span>Daftar riwayat</span>
+        <button type="button" id="toggle" hidden>Buka semua</button>
+      </div>
+      <section>
+        <h2>Pengalaman</h2>
+        <div id="experience">
+          <article>
+            <span>2026 – kini</span>
+            <div><h3>Kepala Departemen</h3><strong>DewoRobotic UNESA</strong>
+              <p>Saya membawahi empat divisi Kontes Robot Indonesia, yaitu KRSTI (seni tari), KRSRI (pencarian dan penyelamatan), KRSBI Humanoid, dan KRSBI Beroda (sepak bola robot).</p>
+            </div>
+          </article>
+          <article>
+            <span>2025 – 2026</span>
+            <div><h3>Ketua Tim KRSRI</h3><strong>DewoRobotic UNESA</strong>
+              <p>Saya memimpin tim robot pencarian dan penyelamatan serta mengoordinasikan pengembangan perangkat lunak, perangkat keras, dan desain mekanik untuk kompetisi.</p>
+            </div>
+          </article>
+          <article>
+            <time datetime="2026">2026</time>
+            <div><h3>Ketua Panitia Rekrutmen Terbuka</h3><strong>DewoRobotic UNESA</strong>
+              <p>Saya memimpin panitia penerimaan anggota baru DewoRobotic UNESA.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section>
+        <h2>Proyek pilihan</h2>
+        <div id="projects">
+          <article>
+            <span>Robotika</span>
+            <div><h3>Robot pencarian dan penyelamatan</h3>
+              <p>Saya mengerjakan kinematika invers untuk mengubah posisi target kaki menjadi sudut sendi. Saya menerapkan YOLO pada video kamera robot dan merancang rakitan badan robot di Autodesk Inventor.</p>
+              <strong>Python · C++ · ROS 2 · YOLO · OpenVINO</strong>
+            </div>
+          </article>
+          <article>
+            <span>Okt – Des 2026</span>
+            <div><h3>SmartDoor</h3>
+              <p>Saya membuat dasbor untuk mendaftarkan dan mengelola kartu RFID serta melihat riwayat akses. Layanan Node.js berkomunikasi dengan ESP32 melalui MQTT dan menyimpan catatan akses di SQLite.</p>
+            </div>
+          </article>
+          <article>
+            <span>Computer vision</span>
+            <div><h3><a href="https://github.com/ricofirman/edge-detection">Edge Detection</a></h3>
+              <p>Saya memakai DroidCam sebagai kamera IP, mendeteksi objek dengan YOLO dan OpenVINO, lalu menerapkan Sobel pada area objek.</p>
+            </div>
+          </article>
+          <article>
+            <span>Nov – Des 2026</span>
+            <div><h3><a href="./index.html#work">Portofolio pribadi</a></h3>
+              <p>Saya membangun situs responsif dengan galeri proyek, ilustrasi 3D, dan CV yang dapat dicetak.</p>
+            </div>
+          </article>
+          <article>
+            <span>Aplikasi web</span>
+            <div><h3>Proyek lainnya</h3>
+              <p><a href="https://github.com/ricofirman/chatbot-ai">Chatbot AI</a> menggunakan Python, Streamlit, dan API OpenAI. <a href="https://github.com/ricofirman/encode">Encode</a> menggunakan Laravel dan Blade.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section>
+        <h2>Keahlian teknis</h2>
+        <dl id="skills">
+          <div><dt>Pemrograman</dt><dd>Python, C++, C, PHP, JavaScript</dd></div>
+          <div><dt>Robotika dan visi komputer</dt><dd>Kinematika invers, ROS 2, Gazebo Sim, YOLO, OpenVINO</dd></div>
+          <div><dt>Web dan IoT</dt><dd>Laravel, Node.js, SQLite, MQTT, ESP32, RFID</dd></div>
+          <div><dt>Perangkat kerja</dt><dd>Autodesk Inventor, VS Code, CoIDE, GitHub, Google Colab, Windows, Ubuntu Linux</dd></div>
+        </dl>
+      </section>
+      <section>
+        <h2>Sertifikasi dan pelatihan</h2>
+        <div id="training">
+          <article><time datetime="2026-10">Okt 2026</time><div><h3>Google for Education</h3><p>Siswa Tersertifikasi Gemini – Universitas</p></div></article>
+          <article><time datetime="2026-09">Sep 2026</time><div><h3>Amazon Web Services</h3>
+            <ul><li>Well-Architected Proficient</li><li>AWS SimuLearn – AI Practitioner (Training Badge)</li></ul>
+          </div></article>
+          <article><time datetime="2026-07">Jul 2026</time><div><h3>Amazon Web Services</h3>
+            <ul><li>AWS SimuLearn – Cloud Practitioner (Training Badge)</li><li>AWS Cloud Quest: Cloud Practitioner (Training Badge)</li><li>AWS Knowledge: Cloud Essentials (Training Badge)</li></ul>
+          </div></article>
+        </div>
+      </section>
+      <section>
+        <h2>Pendidikan</h2>
+        <div id="education">
+          <article><span>2024 – kini</span><div><h3>S1 Teknik Informatika</h3><p>Universitas Negeri Surabaya</p></div></article>
+          <article><span>2020 – 2024</span><div><h3>Pondok Pesantren Al Fithrah</h3><p>Kepemimpinan asrama dan kegiatan English Club.</p></div></article>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script>
+    const toggle = document.querySelector('#toggle');
+    const printButton = document.querySelector('#print');
+    const headings = Array.from(document.querySelectorAll('h2'));
+    function setOpen(button, open) {
+      button.setAttribute('aria-expanded', String(open));
+      document.getElementById(button.getAttribute('aria-controls')).classList.toggle('collapsed', !open);
+    }
+    const buttons = headings.map(heading => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = heading.textContent;
+      const panel = heading.nextElementSibling;
+      button.setAttribute('aria-controls', panel.id);
+      setOpen(button, panel.id === 'experience');
+      heading.replaceChildren(button);
+      button.addEventListener('click', () => {
+        setOpen(button, button.getAttribute('aria-expanded') !== 'true');
+        updateToggle();
+      });
+      return button;
+    });
+    function allOpen() {
+      return buttons.every(button => button.getAttribute('aria-expanded') === 'true');
+    }
+    function updateToggle() {
+      toggle.textContent = allOpen() ? 'Tutup semua' : 'Buka semua';
+    }
+    toggle.addEventListener('click', () => {
+      const open = !allOpen();
+      buttons.forEach(button => setOpen(button, open));
+      updateToggle();
+    });
+    printButton.addEventListener('click', () => window.print());
+    toggle.hidden = printButton.hidden = false;
+  </script>
+</body>
+</html>
