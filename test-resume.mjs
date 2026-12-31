@@ -6,19 +6,23 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN }
 const errors = [];
 await mkdir('test-results', { recursive: true });
 try {
-  for (const width of [1440, 1024, 768, 393, 320]) {
+  for (const width of [1920, 1440, 1024, 768, 393, 320]) {
     const page = await browser.newPage({
-      viewport: { width, height: 900 }, isMobile: width < 600, hasTouch: width < 600
+      viewport: { width, height: 900 }, reducedMotion: 'reduce', isMobile: width < 600, hasTouch: width < 600
     });
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
     await page.goto(process.env.BASE_URL || 'http://127.0.0.1:8768/');
     await page.locator('header a[href="./resume.html"]').click();
     await page.waitForURL('**/resume.html');
+    const nav = await page.locator('nav').boundingBox();
+    const identity = await page.locator('.identity').boundingBox();
+    assert.ok(identity.y > nav.y + nav.height);
+    assert.equal(await page.locator('html').evaluate(el => getComputedStyle(el).scrollBehavior), 'auto');
     const panels = page.locator('section > [id]:visible');
     assert.equal(await panels.count(), 1);
     await page.screenshot({ path: 'test-results/cv-' + width + '.png', fullPage: true });
-    for (const button of await page.locator('h2 button').all()) {
+    for (const button of await page.locator('section h2 button').all()) {
       await button.focus();
       await page.keyboard.press('Enter');
       const panel = page.locator('#' + await button.getAttribute('aria-controls'));
@@ -39,7 +43,17 @@ try {
       await page.emulateMedia({ media: 'screen' });
       assert.equal(await panels.count(), 0);
     }
-    await page.locator('nav a').click();
+    const summary = page.locator('summary');
+    await summary.focus();
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Escape');
+    assert.ok(await summary.evaluate(el => el === document.activeElement && !el.parentElement.open));
+    await summary.click();
+    await page.locator('.menu a[href="#proyek"]').click();
+    assert.ok(await page.locator('#projects').isVisible());
+    assert.ok(await page.locator('.menu').isHidden());
+    assert.ok((await page.locator('#proyek').boundingBox()).y >= nav.y + nav.height);
+    await page.getByRole('link', {name:'Portofolio', exact:true}).click();
     await page.waitForURL('**/index.html');
     await page.close();
     console.log(width, 'OK');
