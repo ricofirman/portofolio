@@ -36,28 +36,49 @@
         <h2 id="work-title">Proyek pilihan</h2>
         <a href="https://github.com/ricofirman?tab=repositories">GitHub <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
       </div>
-      <div class="grid">
+      <div class="gallery-tools" hidden>
+        <button id="view-mode" aria-controls="project-list" type="button">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 10h5v5h-5z"/></svg>
+          <span>Lihat semua</span>
+        </button>
+        <div class="slide-tools">
+          <span class="position" aria-hidden="true"></span>
+          <div class="progress" aria-hidden="true"></div>
+          <button type="button" aria-controls="project-list" aria-label="Proyek sebelumnya" id="previous"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+          <button type="button" aria-controls="project-list" aria-label="Proyek berikutnya" id="next"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        </div>
+        <span class="announcement" aria-live="polite" aria-atomic="true"></span>
+      </div>
+      <div class="grid" id="project-list">
         <article>
-          <a href="https://github.com/ricofirman/edge-detection">
-            <div class="art"><img src="./assets/optik.webp" width="1050" height="720" alt="Ilustrasi lensa kamera"><small>Ilustrasi · Computer vision</small></div>
-            <h3>Edge Detection <span aria-hidden="true"><svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10"/></svg></span></h3>
-          </a>
-          <p>Bagaimana memisahkan tepi objek dari latar video? Saya memakai DroidCam sebagai kamera IP. YOLO dengan OpenVINO menentukan posisi objek, lalu operator Sobel mencari tepi hanya di dalam area tersebut (ROI).</p>
-          <ol aria-label="Alur pemrosesan video"><li>DroidCam</li><li>YOLO + OpenVINO</li><li>Sobel ROI</li></ol>
+          <div class="art"><img src="./assets/optik.webp" width="1050" height="720" alt="Ilustrasi lensa kamera"><small>Ilustrasi · Computer vision</small></div>
+          <div class="project-copy">
+            <h3><a href="https://github.com/ricofirman/edge-detection">Edge Detection <span aria-hidden="true"><svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10"/></svg></span></a></h3>
+            <p>Bagaimana memisahkan tepi objek dari latar video? Saya memakai DroidCam sebagai kamera IP. YOLO dengan OpenVINO menentukan posisi objek, lalu operator Sobel mencari tepi hanya di dalam area tersebut (ROI).</p>
+            <ol aria-label="Alur pemrosesan video"><li>DroidCam</li><li>YOLO + OpenVINO</li><li>Sobel ROI</li></ol>
+          </div>
         </article>
         <article>
           <div class="art"><img src="./assets/robotika.webp" width="1050" height="720" alt="Ilustrasi konseptual pencengkeram robot"><small>Ilustrasi · Robotika</small></div>
-          <h3>Integrasi robot KRSRI</h3>
-          <p>Saya mengerjakan kinematika invers untuk mengubah posisi target kaki robot menjadi sudut sendi. Saya juga menerapkan YOLO pada video kamera robot dan merancang rakitan seluruh badan robot di Autodesk Inventor.</p>
-          <a class="more" href="#about">Peran saya di tim ↓</a>
+          <div class="project-copy">
+            <h3>Integrasi robot KRSRI</h3>
+            <p>Saya mengerjakan kinematika invers untuk mengubah posisi target kaki robot menjadi sudut sendi. Saya juga menerapkan YOLO pada video kamera robot dan merancang rakitan seluruh badan robot di Autodesk Inventor.</p>
+            <a class="more" href="#about">Peran saya di tim ↓</a>
+          </div>
         </article>
         <article>
-          <h3><a href="https://github.com/ricofirman/chatbot-ai">Chatbot AI <span aria-hidden="true"><svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10"/></svg></span></a></h3>
-          <p>Saya mengeksplorasi cara menghubungkan antarmuka percakapan dengan API OpenAI menggunakan Python dan templat Streamlit.</p>
+          <div class="art"><img src="./assets/chatbot.webp" width="1050" height="720" alt="Ilustrasi robot percakapan"><small>Ilustrasi · Chatbot AI</small></div>
+          <div class="project-copy">
+            <h3><a href="https://github.com/ricofirman/chatbot-ai">Chatbot AI <span aria-hidden="true"><svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10"/></svg></span></a></h3>
+            <p>Saya mengeksplorasi cara menghubungkan antarmuka percakapan dengan API OpenAI menggunakan Python dan templat Streamlit.</p>
+          </div>
         </article>
         <article>
-          <h3><a href="https://github.com/ricofirman/encode">Encode <span aria-hidden="true"><svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10"/></svg></span></a></h3>
-          <p>Saya mengembangkan aplikasi web dengan Laravel dan menggunakan templat Blade untuk menyusun tampilan halaman.</p>
+          <div class="art"><img src="./assets/encode.webp" width="1050" height="720" alt="Ilustrasi tombol papan ketik"><small>Ilustrasi · Pengembangan web</small></div>
+          <div class="project-copy">
+            <h3><a href="https://github.com/ricofirman/encode">Encode <span aria-hidden="true"><svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10"/></svg></span></a></h3>
+            <p>Saya mengembangkan aplikasi web dengan Laravel dan menggunakan templat Blade untuk menyusun tampilan halaman.</p>
+          </div>
         </article>
       </div>
     </section>

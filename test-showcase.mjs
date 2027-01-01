@@ -20,6 +20,7 @@ try {
   await page.getByRole('link', {name:'Beranda', exact:true}).click();
   await page.waitForURL('**/index.html#home');
   for (const id of ['work','about','contact','home']) {
+    if (id === 'about') await page.locator('#next').click();
     await page.locator((id === 'about' ? '.more' : 'nav a') + '[href="#' + id + '"]').click();
     await page.waitForURL(url => url.hash === '#' + id);
     if (id === 'home') continue;
