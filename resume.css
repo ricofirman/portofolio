@@ -7,14 +7,15 @@
   .intro { top: 80%; text-shadow: 0 1px 6px #03071199 }
   .intro p { font-size: clamp(17px, 1.35vw, 21px); max-width: 36em; margin-bottom: 21px }
   .actions .pill { text-shadow: none; min-height: 46px; gap: 10px }
+  .sections details { position: relative; width: fit-content; font-size: 15px; z-index: 1 }
   summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 9px; min-height: 40px }
   summary::-webkit-details-marker { display: none }
   summary::after { content: ''; width: 6px; height: 6px; border: solid; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg) }
   details[open] summary::after { transform: translateY(2px) rotate(225deg) }
-  .menu { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); width: 240px; background: white; border-radius: 18px; padding: 10px; box-shadow: 0 8px 32px #15254525 }
-  .menu a { display: block; padding: 2px 12px }
+  .menu { position: absolute; top: calc(100% + 8px); left: 0; width: 240px; background: white; border-radius: 18px; padding: 10px; box-shadow: 0 8px 32px #15254525 }
+  .menu a { display: block; line-height: 40px; padding: 2px 12px }
   .menu a:hover { background: #f1f5fa; border-radius: 10px }
-  .sections { margin: clamp(22px,3vw,54px) auto clamp(56px,7vw,112px); width: min(87%,1140px) }
+  .sections { margin: clamp(14px,1.4vw,24px) auto clamp(56px,7vw,112px); width: min(87%,1140px) }
   section { width: 100%; padding: 0; scroll-margin-top: 0; border-bottom: 1px solid var(--line) }
   .collapsed { display: none }
   h2 { font-size: clamp(38px,4vw,60px) }
@@ -78,7 +79,7 @@
 @page { size: A4; margin: 10mm 12mm }
 @media print {
   body { background: white; font: 9.5pt/1.16 Arial,sans-serif; color: black }
-  nav,.actions,.skip,.label,footer h2,.top { display: none }
+  nav,details,.actions,.skip,.label,footer h2,.top { display: none }
   * { box-sizing: border-box }
   body,h1,h2,h3,p,dl,dd,ul { margin: 0 }
   button { border: none; font: inherit; background: none }

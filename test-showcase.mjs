@@ -11,16 +11,16 @@ try {
   assert.equal(await page.locator('header + #work').count(), 1);
   assert.deepEqual(await page.locator('#work article a[href^="https"]').evaluateAll(
     links => links.map(a => a.href)), ['edge-detection','chatbot-ai','encode'].map(name => 'https://github.com/ricofirman/' + name));
-  for (const href of ['#main','#home','#work','#about','#contact','#work','./resume.html']) {
+  for (const href of ['#main','#home','#work','./resume.html','#contact','#work','./resume.html']) {
     await page.keyboard.press('Tab');
     assert.equal(await page.locator(':focus-visible').getAttribute('href'), href);
   }
   await page.keyboard.press('Enter');
   await page.waitForURL('**/resume.html');
-  await page.locator('a[href="./index.html"]').click();
-  await page.waitForURL('**/index.html');
+  await page.getByRole('link', {name:'Beranda', exact:true}).click();
+  await page.waitForURL('**/index.html#home');
   for (const id of ['work','about','contact','home']) {
-    await page.locator('nav a[href="#' + id + '"]').click();
+    await page.locator((id === 'about' ? '.more' : 'nav a') + '[href="#' + id + '"]').click();
     await page.waitForURL(url => url.hash === '#' + id);
     if (id === 'home') continue;
     const title = await page.locator('#' + id + ' h2').boundingBox();

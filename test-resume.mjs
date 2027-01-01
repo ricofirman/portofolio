@@ -53,8 +53,8 @@ try {
     assert.ok(await page.locator('#projects').isVisible());
     assert.ok(await page.locator('.menu').isHidden());
     assert.ok((await page.locator('#proyek').boundingBox()).y >= nav.y + nav.height);
-    await page.getByRole('link', {name:'Portofolio', exact:true}).click();
-    await page.waitForURL('**/index.html');
+    await page.getByRole('link', {name:'Beranda', exact:true}).click();
+    await page.waitForURL('**/index.html#home');
     await page.close();
     console.log(width, 'OK');
   }

@@ -12,11 +12,15 @@ h1,h2,h3 { line-height: 1.06; font-weight: 500 }
 nav,.actions,.heading,.links,.label,.pill { display: flex; align-items: center; justify-content: center }
 nav {
   width: max-content; position: fixed; z-index: 2; top: 22px; left: 50%; transform: translateX(-50%);
-  padding: 6px; gap: clamp(14px, 2vw, 30px); border: 1px solid #fff9; border-radius: 50px;
+  padding: 6px; gap: clamp(12px, 1.35vw, 22px); border: 1px solid #fff9; border-radius: 50px;
   background: #f8fbffcf; backdrop-filter: blur(18px); box-shadow: 0 6px 32px #14295514, 0 1px 3px #14295512;
   font-size: 14px;
 }
-nav a { line-height: 40px }
+nav a { line-height: 40px; min-width: 40px; text-align: center; border-radius: 30px }
+nav .avatar { display: flex; align-items: center; padding-right: 5px; gap: clamp(9px, 1.2vw, 18px) }
+nav a[aria-current]:not(.pill), nav .pill[aria-current] {
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px;
+}
 .avatar, .avatar img { border-radius: 50% }
 .pill { gap: 16px; padding: 0 23px; border-radius: 40px; background: white; color: var(--ink); min-height: 50px; font-size: 15px }
 .pill span { font-size: 1.25em; line-height: 1 }
@@ -59,8 +63,9 @@ button { font: inherit; font-size: 14px; cursor: pointer; color: white; border: 
 .links { gap: 24px; padding-top: 28px; border-top: 1px solid #ffffff40; font-size: 14px }
 .links a:last-child { margin-left: auto }
 @media (max-width: 740px) {
-  nav { top: 14px; gap: clamp(9px, 3.7vw, 16px); font-size: 13px }
+  nav { top: 14px; gap: clamp(10px, 3.3vw, 15px); font-size: 13px }
   nav .pill { padding: 0 12px; gap: 4px }
+  nav .avatar { gap: 10px }
   header { height: clamp(600px,83svh,800px); background-size: 145% 100% }
   h1 { font-size: min(16.8vw,clamp(54px,12svh,90px)); max-width: 9ch; margin: 14px auto 0; line-height: .93 }
   .identity { top: 32% }
@@ -75,6 +80,11 @@ button { font: inherit; font-size: 14px; cursor: pointer; color: white; border: 
   ol { font-size: min(3.65vw,15px) }
   .portrait { width: 100%; aspect-ratio: 1.15; object-fit: cover; object-position: center 18% }
   footer .actions { flex-direction: column }
+}
+@media (max-width: 360px) {
+  nav { gap: 9px; padding: 5px }
+  nav .avatar { gap: 9px }
+  nav .pill { padding: 0 10px }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth }

@@ -12,19 +12,10 @@
 <body id="top">
   <a class="skip" href="#content">Lewati ke isi CV</a>
   <nav aria-label="Navigasi utama">
-    <a class="avatar" href="./index.html#home" aria-label="Rico Firmansyah, beranda"><img src="./assets/avatar-white.webp" width="40" height="40" alt=""></a>
-    <a href="./index.html">Portofolio</a>
-    <details>
-      <summary>Isi CV</summary>
-      <div class="menu">
-        <a href="#pengalaman">Pengalaman</a>
-        <a href="#proyek">Proyek pilihan</a>
-        <a href="#keahlian">Keahlian teknis</a>
-        <a href="#pelatihan">Sertifikasi dan pelatihan</a>
-        <a href="#pendidikan">Pendidikan</a>
-      </div>
-    </details>
-    <a class="pill" href="#contact">Kontak <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+    <a class="avatar" href="./index.html#home"><img src="./assets/avatar-white.webp" width="40" height="40" alt=""><span>Beranda</span></a>
+    <a href="./index.html#work">Proyek</a>
+    <a href="#top" aria-current="page">CV</a>
+    <a class="pill" href="./index.html#contact">Kontak <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
   </nav>
   <main>
     <header>
@@ -44,6 +35,16 @@
       </div>
     </header>
     <div class="sections" id="content">
+      <details>
+        <summary>Isi CV</summary>
+        <div class="menu">
+          <a href="#pengalaman">Pengalaman</a>
+          <a href="#proyek">Proyek pilihan</a>
+          <a href="#keahlian">Keahlian teknis</a>
+          <a href="#pelatihan">Sertifikasi dan pelatihan</a>
+          <a href="#pendidikan">Pendidikan</a>
+        </div>
+      </details>
       <section id="pengalaman">
         <h2>Pengalaman</h2>
         <div id="experience">
@@ -176,7 +177,7 @@
       buttons.forEach(button => setOpen(button, open));
       updateToggle();
     });
-    const menu = document.querySelector('nav details');
+    const menu = document.querySelector('#content details');
     const summary = menu.querySelector('summary');
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && menu.open) {
