@@ -6,27 +6,27 @@
   <title>Rico Firmansyah — Software, Robotika &amp; Computer Vision</title>
   <meta name="description" content="Portofolio Rico Firmansyah, mahasiswa Teknik Informatika UNESA dan kepala departemen di DewoRobotic. Jelajahi proyek, pengalaman, dan CV.">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css" media="screen">
+  <link rel="stylesheet" href="./resume.css">
   <script src="./main.js" defer></script>
 </head>
 <body id="home">
-  <a class="skip" href="#main">Lewati ke konten</a>
-  <nav aria-label="Navigasi utama">
-    <a class="avatar" href="#home" aria-current="page"><img src="./assets/avatar-white.webp" width="40" height="40" alt=""><span>Beranda</span></a>
-    <a href="./resume.html">CV</a>
-    <a class="pill" href="#contact">Kontak <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
-  </nav>
+  <a class="skip" href="#work">Lewati ke konten</a>
   <main id="main">
     <header>
-      <div class="identity">
-        <p class="label"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>Surabaya, Indonesia</p>
-        <h1>Rico Firmansyah</h1>
-      </div>
-      <div class="intro">
-        <p>Saya mengembangkan software untuk robot otonom, computer vision, dan aplikasi web.</p>
-        <div class="actions">
-          <a class="pill" href="#work">Lihat proyek <span aria-hidden="true">↓</span></a>
-          <a class="pill ghost" href="./resume.html">Buka CV <span aria-hidden="true"><svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10"/></svg></span></a>
+      <div class="cover">
+        <img class="portrait" src="./assets/portrait.webp" width="1122" height="1402" alt="Rico Firmansyah mengenakan jas almamater UNESA">
+        <div class="identity">
+          <p class="label">Surabaya, Indonesia</p>
+          <h1>Rico <em>Firmansyah</em></h1>
+          <div class="intro">
+            <p>Saya mengembangkan perangkat lunak untuk robot otonom, computer vision, dan aplikasi web.</p>
+            <div class="actions">
+              <a class="pill" href="#work">Lihat proyek <span aria-hidden="true">↓</span></a>
+              <a class="pill ghost" href="#cv">Lihat CV <span aria-hidden="true">↓</span></a>
+              <a class="contact-link" href="#contact">Kontak</a>
+            </div>
+          </div>
         </div>
       </div>
     </header>
@@ -61,8 +61,9 @@
           <div class="art"><img src="./assets/robotika.webp" width="1050" height="720" alt="Ilustrasi konseptual pencengkeram robot"><small>Ilustrasi · Robotika</small></div>
           <div class="project-copy">
             <h3>Integrasi robot KRSRI</h3>
+            <small>Python · C++ · ROS 2 · YOLO · OpenVINO</small>
             <p>Saya mengerjakan kinematika invers untuk mengubah posisi target kaki robot menjadi sudut sendi. Saya juga menerapkan YOLO pada video kamera robot dan merancang rakitan seluruh badan robot di Autodesk Inventor.</p>
-            <a class="more" href="#about">Peran saya di tim ↓</a>
+            <a class="more" href="#pengalaman">Peran saya di tim ↓</a>
           </div>
         </article>
         <article>
@@ -81,31 +82,114 @@
         </article>
       </div>
     </section>
-    <section id="about" class="grid" aria-labelledby="about-title">
-      <img class="portrait" srcset="./assets/portrait.webp 1x" src="./assets/rico-profile-2026.png" width="1122" height="1402" alt="Rico Firmansyah mengenakan jas almamater UNESA" loading="lazy">
-      <div>
-        <h2 id="about-title">Pengalaman</h2>
-        <article>
-          <small>2026 – kini · DewoRobotic UNESA</small>
-          <h3>Kepala Departemen</h3>
-          <p>Saya membawahi empat divisi Kontes Robot Indonesia di UNESA, dari robot tari dan pencarian hingga sepak bola robot humanoid dan beroda.</p>
-        </article>
-        <article>
-          <small>2025 – 2026 · DewoRobotic UNESA</small>
-          <h3>Ketua Tim KRSRI</h3>
-          <p>Saya memimpin tim robot pencarian dan penyelamatan serta mengoordinasikan pengembangan software, hardware, dan desain mekanik.</p>
-        </article>
-        <article>
-          <small>2024 – kini · Universitas Negeri Surabaya</small>
-          <h3>S1 Teknik Informatika</h3>
-          <p>Saya mendalami robotika otonom, sistem cerdas, dan simulasi.</p>
-        </article>
-        <a class="more" href="./resume.html">Buka CV <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+    <div id="about">
+      <section id="cv" aria-labelledby="cv-title">
+        <div class="cv-head">
+          <div>
+            <h2 id="cv-title">Riwayat hidup</h2>
+            <p>Mahasiswa Teknik Informatika di Universitas Negeri Surabaya. Saya mengembangkan kontrol gerak robot, sistem computer vision, dan aplikasi IoT.</p>
+          </div>
+          <div class="actions">
+            <button class="pill" id="print" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM16 11h2"/></svg> Cetak / Simpan PDF</button>
+            <button id="toggle" type="button" hidden>Buka semua</button>
+          </div>
+        </div>
+        <div class="sections" id="content">
+        <section id="pengalaman">
+          <h3>Pengalaman</h3>
+          <div id="experience">
+            <article>
+              <span>2026 – kini</span>
+              <div><h4>Kepala Departemen</h4><strong>DewoRobotic UNESA</strong>
+                <p>Saya membawahi empat divisi Kontes Robot Indonesia, yaitu KRSTI (seni tari), KRSRI (pencarian dan penyelamatan), KRSBI Humanoid, dan KRSBI Beroda (sepak bola robot).</p>
+              </div>
+            </article>
+            <article>
+              <span>2025 – 2026</span>
+              <div><h4>Ketua Tim KRSRI</h4><strong>DewoRobotic UNESA</strong>
+                <p>Saya memimpin tim robot pencarian dan penyelamatan serta mengoordinasikan pengembangan perangkat lunak, perangkat keras, dan desain mekanik untuk kompetisi.</p>
+              </div>
+            </article>
+            <article>
+              <time datetime="2026">2026</time>
+              <div><h4>Ketua Panitia Rekrutmen Terbuka</h4><strong>DewoRobotic UNESA</strong>
+                <p>Saya memimpin panitia penerimaan anggota baru DewoRobotic UNESA.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section id="proyek">
+          <h3>Proyek lainnya</h3>
+          <div id="projects">
+            <article class="print">
+              <span>Robotika</span>
+              <div><h4>Robot pencarian dan penyelamatan</h4>
+                <p>Saya mengerjakan kinematika invers untuk mengubah posisi target kaki menjadi sudut sendi. Saya menerapkan YOLO pada video kamera robot dan merancang rakitan badan robot di Autodesk Inventor.</p>
+                <strong>Python · C++ · ROS 2 · YOLO · OpenVINO</strong>
+              </div>
+            </article>
+            <article>
+              <span>Okt – Des 2026</span>
+              <div><h4>SmartDoor</h4>
+                <p>Saya membuat dasbor untuk mendaftarkan dan mengelola kartu RFID serta melihat riwayat akses. Layanan Node.js berkomunikasi dengan ESP32 melalui MQTT dan menyimpan catatan akses di SQLite.</p>
+              </div>
+            </article>
+            <article class="print">
+              <span>Computer vision</span>
+              <div><h4><a href="https://github.com/ricofirman/edge-detection">Edge Detection</a></h4>
+                <p>Saya memakai DroidCam sebagai kamera IP, mendeteksi objek dengan YOLO dan OpenVINO, lalu menerapkan Sobel pada area objek.</p>
+              </div>
+            </article>
+            <article>
+              <span>Nov – Des 2026</span>
+              <div><h4><a href="#work">Portofolio pribadi</a></h4>
+                <p>Saya membangun situs responsif dengan galeri proyek, ilustrasi 3D, dan CV yang dapat dicetak.</p>
+              </div>
+            </article>
+            <article class="print">
+              <span>Aplikasi web</span>
+              <div><h4>Proyek lainnya</h4>
+                <p><a href="https://github.com/ricofirman/chatbot-ai">Chatbot AI</a> menggunakan Python, Streamlit, dan API OpenAI. <a href="https://github.com/ricofirman/encode">Encode</a> menggunakan Laravel dan Blade.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section id="keahlian">
+          <h3>Keahlian teknis</h3>
+          <dl id="skills">
+            <div><dt>Pemrograman</dt><dd>Python, C++, C, PHP, JavaScript</dd></div>
+            <div><dt>Robotika dan visi komputer</dt><dd>Kinematika invers, ROS 2, Gazebo Sim, YOLO, OpenVINO</dd></div>
+            <div><dt>Web dan IoT</dt><dd>Laravel, Node.js, SQLite, MQTT, ESP32, RFID</dd></div>
+            <div><dt>Perangkat kerja</dt><dd>Autodesk Inventor, VS Code, CoIDE, GitHub, Google Colab, Windows, Ubuntu Linux</dd></div>
+          </dl>
+        </section>
+        <section id="pelatihan">
+          <h3>Sertifikasi dan pelatihan</h3>
+          <div id="training">
+            <article><time datetime="2026-10">Okt 2026</time><div><h4>Google for Education</h4><p>Siswa Tersertifikasi Gemini – Universitas</p></div></article>
+            <article><time datetime="2026-09">Sep 2026</time><div><h4>Amazon Web Services</h4>
+              <ul><li>Well-Architected Proficient</li><li>AWS SimuLearn – AI Practitioner (Training Badge)</li></ul>
+            </div></article>
+            <article><time datetime="2026-07">Jul 2026</time><div><h4>Amazon Web Services</h4>
+              <ul><li>AWS SimuLearn – Cloud Practitioner (Training Badge)</li><li>AWS Cloud Quest: Cloud Practitioner (Training Badge)</li><li>AWS Knowledge: Cloud Essentials (Training Badge)</li></ul>
+            </div></article>
+          </div>
+        </section>
+        <section id="pendidikan">
+          <h3>Pendidikan</h3>
+          <div id="education">
+            <article><span>2024 – kini</span><div><h4>S1 Teknik Informatika</h4><p>Universitas Negeri Surabaya. Fokus pada robotika otonom, sistem cerdas, dan simulasi.</p></div></article>
+            <article><span>2020 – 2024</span><div><h4>Pondok Pesantren Al Fithrah</h4><p>Kepemimpinan asrama dan kegiatan English Club.</p></div></article>
+          </div>
+        </section>
       </div>
-    </section>
+      </section>
+    </div>
   </main>
   <footer id="contact">
+    <img src="./assets/avatar-white.webp" width="80" height="80" alt="Rico Firmansyah">
     <h2>Mari terhubung</h2>
+    <p>Saya tertarik menerapkan machine learning untuk menganalisis data sensor dan memantau kualitas.</p>
     <div class="actions">
       <a id="email" href="mailto:ricofirmansya250@gmail.com">ricofirmansya250@gmail.com</a>
       <button hidden type="button">Salin email</button>

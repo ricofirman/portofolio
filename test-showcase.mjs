@@ -11,23 +11,19 @@ try {
   assert.equal(await page.locator('header + #work').count(), 1);
   assert.deepEqual(await page.locator('#work article a[href^="https"]').evaluateAll(
     links => links.map(a => a.href)), ['edge-detection','chatbot-ai','encode'].map(name => 'https://github.com/ricofirman/' + name));
-  for (const href of ['#main','#home','./resume.html','#contact','#work','./resume.html']) {
+  for (const href of ['#work','#work','#cv','#contact']) {
     await page.keyboard.press('Tab');
     assert.equal(await page.locator(':focus-visible').getAttribute('href'), href);
   }
   await page.keyboard.press('Enter');
-  await page.waitForURL('**/resume.html');
-  await page.getByRole('link', {name:'Beranda', exact:true}).click();
-  await page.waitForURL('**/index.html#home');
-  for (const id of ['work','about','contact','home']) {
-    if (id === 'about') await page.locator('#next').click();
-    await page.locator((id === 'about' ? '.more' : id === 'work' ? 'header a' : 'nav a') + '[href="#' + id + '"]').click();
-    await page.waitForURL(url => url.hash === '#' + id);
-    if (id === 'home') continue;
-    const title = await page.locator('#' + id + ' h2').boundingBox();
-    const nav = await page.locator('nav').boundingBox();
-    assert.ok(title.y >= nav.y + nav.height && title.y < page.viewportSize().height);
-  }
+  await page.waitForURL(url => url.hash === '#contact');
+  await page.click('a[href="#home"]');
+  await page.click('header a[href="#work"]');
+  await page.click('#next');
+  await page.click('.more');
+  await page.waitForURL(url => url.hash === '#pengalaman');
+  assert.ok(await page.locator('#experience').isVisible());
+  await page.click('header a[href="#contact"]');
   await page.locator('footer button').click();
   await page.getByText('Alamat email disalin.').waitFor();
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), await page.locator('#email').textContent());

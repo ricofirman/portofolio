@@ -28,7 +28,7 @@ try {
     assert.equal(stats.overflow, 0);
     assert.ok(stats.heading < stats.intro && stats.bottom <= height);
     if (mobile) assert.equal(await page.locator('html').evaluate(el => getComputedStyle(el).scrollBehavior), 'auto');
-    assert.ok(await page.locator('nav img').evaluate(img => img.clientWidth >= 36 && img.naturalWidth > 0));
+    assert.ok(await page.locator('footer img').evaluate(img => img.clientWidth >= 36 && img.naturalWidth > 0));
     await page.screenshot({fullPage:true, path: 'test-results/rico-' + width + '.png', clip: {x:0,y:0,width,height:await page.locator('#about').evaluate(el=>el.offsetTop)}});
     await page.locator('.portrait').evaluate(img => { img.scrollIntoView({ behavior: 'instant' }); return img.decode(); });
     await page.evaluate(() => window.scrollTo({ top:0, behavior:'instant' }));

@@ -18,6 +18,7 @@ try {
     await page.waitForFunction(() => Math.abs(document.querySelector('#work').getBoundingClientRect().top) < 2);
     const visible = page.locator('#work article:visible');
     const check = async n => {
+      await page.waitForFunction(n => document.querySelector(".position").textContent === "0" + n + " / 04", n, { timeout: 2500 });
       assert.equal(await visible.count(), 1);
       assert.equal((await visible.locator('h3').textContent()).trim(),
         ['Edge Detection','Integrasi robot KRSRI','Chatbot AI','Encode'][n-1]);
@@ -40,6 +41,7 @@ try {
       }
       await check(2);
       assert.equal(await visible.evaluate(el => el.getAnimations({subtree:true}).length), 0);
+      await snap(2);
       await page.locator('#previous').tap();
     }
     await check(1);

@@ -14,27 +14,7 @@ if (navigator.clipboard?.writeText) {
   });
 }
 
-// Keep the current location in sync with scrolling and browser history.
-const home = document.querySelector('nav a[href="#home"]');
-const contact = document.querySelector('nav a[href="#contact"]');
 const workSection = document.querySelector('#work');
-const contactSection = document.querySelector('#contact');
-let current = home;
-
-function updateLocation() {
-  const marker = Math.min(innerHeight / 3, 180);
-  const inContact = contactSection.getBoundingClientRect().top <= marker ||
-    scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
-  const next = inContact ? contact : home;
-  if (next === current) return;
-  current.removeAttribute('aria-current');
-  next.setAttribute('aria-current', next === home ? 'page' : 'location');
-  current = next;
-}
-window.addEventListener('scroll', updateLocation, { passive: true });
-window.addEventListener('resize', updateLocation);
-window.addEventListener('pageshow', updateLocation);
-
 const list = document.querySelector('#project-list');
 const slides = Array.from(list.children);
 const tools = document.querySelector('.gallery-tools');
@@ -59,7 +39,6 @@ function renderProjects(direction = 0) {
   tools.querySelector('.progress').style.setProperty('--progress', (selected + 1) / slides.length * 100 + '%');
   const title = slides[selected].querySelector('h3').textContent.trim();
   announcement.textContent = showAll ? 'Semua proyek ditampilkan' : count + ', ' + title;
-  updateLocation();
 }
 
 function advance(direction) {
@@ -101,3 +80,46 @@ list.addEventListener('pointerup', event => {
 
 tools.hidden = false;
 renderProjects();
+
+const toggle = document.querySelector('#toggle');
+const printButton = document.querySelector('#print');
+const headings = Array.from(document.querySelectorAll('.sections section h3'));
+function setOpen(button, open) {
+  button.setAttribute('aria-expanded', String(open));
+  document.getElementById(button.getAttribute('aria-controls')).classList.toggle('collapsed', !open);
+}
+const buttons = headings.map(heading => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = heading.textContent;
+  const panel = heading.nextElementSibling;
+  button.setAttribute('aria-controls', panel.id);
+  setOpen(button, panel.id === 'experience');
+  heading.replaceChildren(button);
+  button.addEventListener('click', () => {
+    setOpen(button, button.getAttribute('aria-expanded') !== 'true');
+    updateToggle();
+  });
+  return button;
+});
+function allOpen() {
+  return buttons.every(button => button.getAttribute('aria-expanded') === 'true');
+}
+function updateToggle() {
+  toggle.textContent = allOpen() ? 'Tutup semua' : 'Buka semua';
+}
+toggle.addEventListener('click', () => {
+  const open = !allOpen();
+  buttons.forEach(button => setOpen(button, open));
+  updateToggle();
+});
+function revealSection() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (!target?.matches('.sections > section')) return;
+  setOpen(target.querySelector('button'), true);
+  updateToggle();
+}
+window.addEventListener('hashchange', revealSection);
+revealSection();
+printButton.addEventListener('click', () => window.print());
+toggle.hidden = printButton.hidden = false;

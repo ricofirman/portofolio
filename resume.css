@@ -1,119 +1,82 @@
 @media screen {
-  html { scroll-padding-top: 88px }
-  [hidden] { display: none }
-  header { height: clamp(450px, 53svh, 540px) }
-  .identity { top: 36% }
-  h1 { font-size: clamp(64px, 7.9vw, min(12svh, 116px)); margin-top: 5px }
-  .intro { top: 80%; text-shadow: 0 1px 6px #03071199 }
-  .intro p { font-size: clamp(17px, 1.35vw, 21px); max-width: 36em; margin-bottom: 21px }
-  .actions .pill { text-shadow: none; min-height: 46px; gap: 10px }
-  .sections details { position: relative; width: fit-content; font-size: 15px; z-index: 1 }
-  summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 9px; min-height: 40px }
-  summary::-webkit-details-marker { display: none }
-  summary::after { content: ''; width: 6px; height: 6px; border: solid; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg) }
-  details[open] summary::after { transform: translateY(2px) rotate(225deg) }
-  .menu { position: absolute; top: calc(100% + 8px); left: 0; width: 240px; background: white; border-radius: 18px; padding: 10px; box-shadow: 0 8px 32px #15254525 }
-  .menu a { display: block; line-height: 40px; padding: 2px 12px }
-  .menu a:hover { background: #f1f5fa; border-radius: 10px }
-  .sections { margin: clamp(14px,1.4vw,24px) auto clamp(56px,7vw,112px); width: min(87%,1140px) }
-  section { width: 100%; padding: 0; scroll-margin-top: 0; border-bottom: 1px solid var(--line) }
-  .collapsed { display: none }
-  h2 { font-size: clamp(38px,4vw,60px) }
-  h2 button {
+  .sections article.print { display: none }
+  .sections section { width: 100%; padding: 0; scroll-margin-top: 0; border-bottom: 1px solid var(--line) }
+  .sections .collapsed { display: none }
+  .sections h3 { font-size: clamp(30px,3vw,44px) }
+  .sections h3 button {
     display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px;
     font: inherit; letter-spacing: inherit; color: inherit; text-align: left;
     border: 0; border-radius: 0; padding: clamp(24px,2.4vw,38px) 0;
   }
-  h2 button:hover { text-decoration: none; color: #315283 }
-  h2 button::after {
+  .sections h3 button:hover { text-decoration: none; color: #555 }
+  .sections h3 button::after {
     content: ''; width: 44px; height: 44px; flex: none; border: 1px solid var(--line); border-radius: 50%;
     background: linear-gradient(currentColor,currentColor) center / 17px 1.5px no-repeat,
                 linear-gradient(currentColor,currentColor) center / 1.5px 17px no-repeat;
   }
-  h2 button[aria-expanded=true]::after { background-size: 17px 1.5px, 0 0; color: white; background-color: var(--ink); border-color: var(--ink) }
-  article, dl div { display: grid; grid-template-columns: 18% 1fr; gap: 3%; align-items: baseline; padding: 29px 0; border-top: 1px solid var(--line) }
-  article > div { display: grid; grid-template-columns: 40% 1fr; grid-template-rows: max-content 1fr; column-gap: 6%; align-items: start }
-  article > span,time,strong { font-size: 15px; font-weight: 400; color: var(--muted) }
-  h3,dt { font-size: clamp(22px,2vw,30px); letter-spacing: -.045em; line-height: 1.15 }
-  strong { margin-top: 6px; grid-column: 1; grid-row: 2 }
-  article p,article ul,dd { margin: 0; line-height: 1.6; color: var(--muted) }
-  article p,article ul { grid-column: 2; grid-row: 1 / span 2 }
-  article ul { padding-left: 1em }
-  #training li + li::before { content: none }
-  article a,address a { text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1px }
-  dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 5% }
-  dl div { display: block }
-  dd { margin-top: 12px }
-  footer { padding: 72px 6% 38px }
-  footer p { max-width: 32em; color: #d6dfea; margin: 22px auto; text-wrap: balance }
-  address { display: flex; flex-wrap: wrap; gap: 22px; justify-content: center; font-style: normal }
-  .top { display: inline-block; margin-top: 42px; font-size: 14px }
+  .sections h3 button[aria-expanded=true]::after { background-size: 17px 1.5px, 0 0; color: white; background-color: var(--ink); border-color: var(--ink) }
+  .sections article, .sections dl div { display: grid; grid-template-columns: 18% 1fr; gap: 3%; align-items: baseline; padding: 29px 0; border-top: 1px solid var(--line) }
+  .sections article > div { display: grid; grid-template-columns: 40% 1fr; grid-template-rows: max-content 1fr; column-gap: 6%; align-items: start }
+  .sections article > span, .sections time, .sections strong { font-size: 15px; font-weight: 400; color: var(--muted) }
+  .sections h4, .sections dt { font-size: clamp(22px,2vw,30px); letter-spacing: -.045em; line-height: 1.15 }
+  .sections strong { margin-top: 6px; grid-column: 1; grid-row: 2 }
+  .sections article p, .sections article ul, .sections dd { margin: 0; line-height: 1.6; color: var(--muted) }
+  .sections article p, .sections article ul { grid-column: 2; grid-row: 1 / span 2 }
+  .sections article ul { padding-left: 1em }
+  .sections article a, .sections address a { text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1px }
+  .sections dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 5% }
+  .sections dl div { display: block }
+  .sections dd { margin-top: 12px }
 }
 @media screen and (max-width: 980px) {
-  article { grid-template-columns: 22% 1fr }
-  article > div { display: block }
-  article p,article ul { margin-top: 10px }
-  strong { display: block }
+  .sections article { grid-template-columns: 22% 1fr }
+  .sections article > div { display: block }
+  .sections article p, .sections article ul { margin-top: 10px }
+  .sections strong { display: block }
 }
 @media screen and (max-width: 740px) {
-  header { height: 500px }
-  .identity { top: 32% }
-  h1 { font-size: clamp(48px,14vw,64px) }
-  .label { font-size: 13px }
-  .intro { top: 80% }
-  .intro p { font-size: 16px; max-width: 26em; margin-bottom: 18px }
-  .actions { gap: 8px }
-  .actions .pill { font-size: 14px; padding: 0 14px; gap: 7px }
-  h2 { font-size: clamp(27px,7.55vw,40px) }
-  h2 button::after { width: 36px; height: 36px }
-  article,dl { display: block }
-  article > div { margin-top: 9px }
-  article,dl div { padding: 22px 0 }
-  article > span,time,strong { font-size: 14px }
-  address a:first-of-type { width: 100% }
-}
-@media screen and (max-width: 360px) {
-  header { height: 530px }
-  .actions .pill { font-size: 13px; padding: 0 10px }
+  .sections h3 { font-size: clamp(27px,7.55vw,40px) }
+  .sections h3 button::after { width: 36px; height: 36px }
+  .sections article, .sections dl { display: block }
+  .sections article > div { margin-top: 9px }
+  .sections article, .sections dl div { padding: 22px 0 }
+  .sections article > span, .sections time, .sections strong { font-size: 14px }
 }
 @page { size: A4; margin: 10mm 12mm }
 @media print {
   body { background: white; font: 9.5pt/1.16 Arial,sans-serif; color: black }
-  nav,details,.actions,.skip,.label,footer h2,.top { display: none }
+  footer .actions { display: inline }
+  #work, main .actions, .skip, .label, .intro, img, h2, .links a:last-child, footer p, footer button, [role=status] { display: none }
+  h1 em { font-style: normal }
+  #proyek h3 { font-size: 0 }
+  #proyek h3::before { content: "Proyek pilihan"; font-size: 13pt }
   * { box-sizing: border-box }
-  body,h1,h2,h3,p,dl,dd,ul { margin: 0 }
+  svg { display: none }
+  body,h1,h3,h4,p,dl,dd,ul { margin: 0 }
   button { border: none; font: inherit; background: none }
-  address { font-style: normal }
+
   article,dl { display: grid }
   dl { grid-template-columns: 1fr 1fr }
   strong { display: block }
   footer { margin-top: 6pt; border-top: 1px solid #555; padding-top: 3pt }
   main,header,section { display: block; width: 100%; padding: 0; margin: 0; box-shadow: none; border: 0 }
   h1 { font-size: 23pt; margin: 0 0 4pt }
-  h2 { font-size: 13pt; margin: 6pt 0 2pt; padding-bottom: 2pt; border-bottom: 1px solid #555; break-after: avoid }
-  h2 button { padding: 0; min-height: 0 }
-  h3,dt { font-size: 10pt; font-weight: bold }
+  h3 { font-size: 13pt; margin: 6pt 0 2pt; padding-bottom: 2pt; border-bottom: 1px solid #555; break-after: avoid }
+  h3 button { padding: 0; min-height: 0 }
+  h4,dt { font-size: 10pt; font-weight: bold }
   p,ul,dd,strong { margin-top: 2pt; color: black }
-  address { border: 0; padding: 0; line-height: 1.4; margin: 4pt 0 0; font-size: 9pt }
-  address::before { content: "Surabaya, Indonesia"; margin-right: 8pt }
-  address a { margin-right: 8pt }
-  address a:first-of-type + a::after { content: ' (github.com/ricofirman)' }
+  .links { display: inline; border: 0; padding: 0; line-height: 1.4; margin: 4pt 0 0 8pt; font-size: 9pt }
+  footer::before { content: "Surabaya, Indonesia"; margin-right: 8pt }
+  .links a { margin-right: 8pt }
+  .links a:first-of-type::after { content: ' (github.com/ricofirman)' }
   article { padding: 2pt 0; break-inside: avoid; border: 0; grid-template-columns: 18% 1fr; gap: 2% }
   article > span,time,strong,a { color: black; font-size: inherit }
   strong { font-size: 9pt }
-  #experience h3, #experience strong, #training h3, #training p { display: inline }
+  #experience h4, #experience strong, #training h4, #training p { display: inline }
   #experience strong::before, #training p::before { content: " · " }
   #training ul { margin: 0 }
   dl dt,dl dd { display: inline }
   dt::after { content: " – " }
   dl { gap: 4pt 12pt; padding: 0 }
   dl div { background: white; padding: 0; break-inside: avoid }
-}
-
-@media screen and (orientation: landscape) and (max-height: 540px) {
-  header { height: clamp(340px, 100svh, 450px) }
-  .identity { top: 35% }
-  h1 { font-size: min(10vw,16svh); margin-top: 2px }
-  .intro { top: 77% }
-  .intro p { font-size: 16px; max-width: 36em; margin-bottom: 10px }
 }
