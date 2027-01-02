@@ -109,7 +109,7 @@ ol { padding: 10px 14px; border-radius: 10px; background: #eee; color: #222 }
 
 /* One continuous spread, with the two portraits bookending the work. */
 header, footer { background: #090909; color: white }
-.portrait, footer img, .art { filter: grayscale(1) }
+.art { filter: grayscale(1) }
 .cover { width: min(88%,1240px); margin: auto; position: relative; display: flex; align-items: center; min-height: clamp(520px, 51vw, 735px) }
 .portrait {
   position: absolute; width: 47%; height: 100%; right: 0; bottom: 0; object-fit: cover; object-position: center 15%;
