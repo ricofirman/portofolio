@@ -109,3 +109,11 @@
   dl { gap: 4pt 12pt; padding: 0 }
   dl div { background: white; padding: 0; break-inside: avoid }
 }
+
+@media screen and (orientation: landscape) and (max-height: 540px) {
+  header { height: clamp(340px, 100svh, 450px) }
+  .identity { top: 35% }
+  h1 { font-size: min(10vw,16svh); margin-top: 2px }
+  .intro { top: 77% }
+  .intro p { font-size: 16px; max-width: 36em; margin-bottom: 10px }
+}

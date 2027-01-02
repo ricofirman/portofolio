@@ -11,7 +11,7 @@ try {
   assert.equal(await page.locator('header + #work').count(), 1);
   assert.deepEqual(await page.locator('#work article a[href^="https"]').evaluateAll(
     links => links.map(a => a.href)), ['edge-detection','chatbot-ai','encode'].map(name => 'https://github.com/ricofirman/' + name));
-  for (const href of ['#main','#home','#work','./resume.html','#contact','#work','./resume.html']) {
+  for (const href of ['#main','#home','./resume.html','#contact','#work','./resume.html']) {
     await page.keyboard.press('Tab');
     assert.equal(await page.locator(':focus-visible').getAttribute('href'), href);
   }
@@ -21,7 +21,7 @@ try {
   await page.waitForURL('**/index.html#home');
   for (const id of ['work','about','contact','home']) {
     if (id === 'about') await page.locator('#next').click();
-    await page.locator((id === 'about' ? '.more' : 'nav a') + '[href="#' + id + '"]').click();
+    await page.locator((id === 'about' ? '.more' : id === 'work' ? 'header a' : 'nav a') + '[href="#' + id + '"]').click();
     await page.waitForURL(url => url.hash === '#' + id);
     if (id === 'home') continue;
     const title = await page.locator('#' + id + ' h2').boundingBox();
@@ -31,6 +31,11 @@ try {
   await page.locator('footer button').click();
   await page.getByText('Alamat email disalin.').waitFor();
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), await page.locator('#email').textContent());
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = async () => { throw new Error('Permission denied'); };
+  });
+  await page.locator('footer button').click();
+  assert.equal(await page.evaluate(() => getSelection().toString()), await page.locator('#email').textContent());
   assert.deepEqual(errors, []);
   console.log('Navigasi, keyboard, proyek, CV, dan salin email berhasil.');
 } finally {

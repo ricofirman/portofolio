@@ -13,7 +13,6 @@
   <a class="skip" href="#content">Lewati ke isi CV</a>
   <nav aria-label="Navigasi utama">
     <a class="avatar" href="./index.html#home"><img src="./assets/avatar-white.webp" width="40" height="40" alt=""><span>Beranda</span></a>
-    <a href="./index.html#work">Proyek</a>
     <a href="#top" aria-current="page">CV</a>
     <a class="pill" href="./index.html#contact">Kontak <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
   </nav>
@@ -190,6 +189,14 @@
         if (!menu.contains(event.target)) menu.open = false;
       });
     }
+    function revealSection() {
+      const target = document.getElementById(location.hash.slice(1));
+      if (!target?.matches('.sections > section')) return;
+      setOpen(target.querySelector('button'), true);
+      updateToggle();
+    }
+    window.addEventListener('hashchange', revealSection);
+    revealSection();
     menu.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         menu.open = false;

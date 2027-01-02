@@ -16,7 +16,7 @@ nav {
   background: #f8fbffcf; backdrop-filter: blur(18px); box-shadow: 0 6px 32px #14295514, 0 1px 3px #14295512;
   font-size: 14px;
 }
-nav a { line-height: 40px; min-width: 40px; text-align: center; border-radius: 30px }
+nav a { line-height: 44px; min-width: 44px; text-align: center; border-radius: 30px }
 nav .avatar { display: flex; align-items: center; padding-right: 5px; gap: clamp(9px, 1.2vw, 18px) }
 nav a[aria-current]:not(.pill), nav .pill[aria-current] {
   text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px;
@@ -24,7 +24,7 @@ nav a[aria-current]:not(.pill), nav .pill[aria-current] {
 .avatar, .avatar img { border-radius: 50% }
 .pill { gap: 16px; padding: 0 23px; border-radius: 40px; background: white; color: var(--ink); min-height: 50px; font-size: 15px }
 .pill span { font-size: 1.25em; line-height: 1 }
-nav .pill { min-height: 40px; padding: 0 18px; color: white; background: var(--ink); gap: 8px; font-size: inherit }
+nav .pill { min-height: 44px; padding: 0 18px; color: white; background: var(--ink); gap: 8px; font-size: inherit }
 header {
   position: relative; text-align: center; height: clamp(640px, 82svh, 940px);
   background: #c5d9ff url('./assets/lereng.webp') center / 100% 100% no-repeat;
@@ -163,3 +163,16 @@ ol { padding: 10px 14px; border-radius: 10px; background: #edf3ff; color: #15377
 }
 @keyframes reveal-image { from { transform: scale(1.065) } }
 @keyframes reveal-text { from { opacity: .25; transform: translateY(9px) } }
+
+#home :is(main,footer) :focus-visible { scroll-margin-top: 92px }
+.links a, .more, .heading a { display: inline-flex; align-items: center; gap: .4em; min-height: 44px }
+
+@media screen and (orientation: landscape) and (max-height: 540px) {
+  nav { top: 6px }
+  header { height: max(320px,100svh) }
+  .identity { top: 36% }
+  .label { font-size: 12px }
+  h1 { font-size: min(10vw,16svh); max-width: none; margin: 2px auto 0; line-height: 1 }
+  .intro p { font-size: 16px; max-width: 35em; margin-bottom: 10px }
+  .actions .pill { min-height: 44px }
+}
